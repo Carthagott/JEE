@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking - Tableau de bord</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
-$END$
+
+<header>
+    <h1>Hotel Booking</h1>
+    <p>Gestion de votre établissement</p>
+</header>
+
+<main>
+    <h2>Tableau de bord</h2>
+
+    <section class="dashboard">
+        <article class="card">
+            <h3>Chambres</h3>
+            <p>Gestion des chambres de l'hôtel</p>
+            <a th:href="@{/chambres}">Voir les chambres</a>
+        </article>
+
+        <article class="card">
+            <h3>Salles</h3>
+            <p>Gestion des salles disponibles</p>
+            <a th:href="@{/salles}">Voir les salles</a>
+        </article>
+    </section>
+</main>
+
 </body>
 </html>

@@ -1,10 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${salle.id == 0} ?
+        'Ajouter une salle' : 'Modifier une salle'">
+        Gestion d'une salle
+    </title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
-$END$
+
+<div class="container">
+
+    <header class="page-header">
+        <div>
+            <h1 th:text="${salle.id == 0} ?
+                'Ajouter une salle' : 'Modifier une salle'">
+                Ajouter une salle
+            </h1>
+
+            <p>
+                Renseignez les informations de la salle.
+            </p>
+        </div>
+
+        <a th:href="@{/salles}" class="button button-secondary">
+            Retour à la liste
+        </a>
+    </header>
+
+    <section class="content-card">
+
+        <form th:action="@{/salles/enregistrer}"
+              th:object="${salle}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="nom">Nom de la salle</label>
+                    <input type="text"
+                           id="nom"
+                           th:field="*{nom}"
+                           placeholder="Ex : Salle Méditerranée"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="capacite">Capacité (personnes)</label>
+                    <input type="number"
+                           id="capacite"
+                           th:field="*{capacite}"
+                           min="1"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prix">Tarif par jour (€)</label>
+                    <input type="number"
+                           id="prix"
+                           th:field="*{prix}"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="statut">Statut</label>
+                    <select id="statut" th:field="*{statut}" required>
+                        <option value="Disponible">Disponible</option>
+                        <option value="Réservée">Réservée</option>
+                        <option value="En maintenance">En maintenance</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label for="equipements">Équipements</label>
+                    <textarea id="equipements"
+                              th:field="*{equipements}"
+                              rows="4"
+                              placeholder="Ex : Vidéoprojecteur, Wi-Fi, écran..."
+                              required></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a th:href="@{/salles}"
+                   class="button button-secondary">
+                    Annuler
+                </a>
+
+                <button type="submit" class="button button-primary">
+                    <span th:text="${salle.id == 0} ?
+                        'Ajouter la salle' : 'Enregistrer les modifications'">
+                        Enregistrer
+                    </span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
 </body>
 </html>
