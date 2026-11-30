@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${chambre.id == 0} ?
+        'Ajouter une chambre' : 'Modifier une chambre'">
+        Gestion d'une chambre
+    </title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="page-header">
+        <div>
+            <h1 th:text="${chambre.id == 0} ?
+                'Ajouter une chambre' : 'Modifier une chambre'">
+                Ajouter une chambre
+            </h1>
+
+            <p>
+                Renseignez les informations de la chambre.
+            </p>
+        </div>
+
+        <a th:href="@{/chambres}" class="button button-secondary">
+            Retour à la liste
+        </a>
+    </header>
+
+    <section class="content-card">
+
+        <form th:action="@{/chambres/enregistrer}"
+              th:object="${chambre}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="numero">Numéro de chambre</label>
+                    <input type="text"
+                           id="numero"
+                           th:field="*{numero}"
+                           placeholder="Ex : 301"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Type de chambre</label>
+                    <select id="type" th:field="*{type}" required>
+                        <option value="">Choisir un type</option>
+                        <option value="Simple">Simple</option>
+                        <option value="Double">Double</option>
+                        <option value="Suite">Suite</option>
+                        <option value="Familiale">Familiale</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="capacite">Capacité (personnes)</label>
+                    <input type="number"
+                           id="capacite"
+                           th:field="*{capacite}"
+                           min="1"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prix">Prix par nuit (€)</label>
+                    <input type="number"
+                           id="prix"
+                           th:field="*{prix}"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="statut">Statut</label>
+                    <select id="statut" th:field="*{statut}" required>
+                        <option value="Disponible">Disponible</option>
+                        <option value="Occupée">Occupée</option>
+                        <option value="En maintenance">En maintenance</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a th:href="@{/chambres}"
+                   class="button button-secondary">
+                    Annuler
+                </a>
+
+                <button type="submit" class="button button-primary">
+                    <span th:text="${chambre.id == 0} ?
+                        'Ajouter la chambre' : 'Enregistrer les modifications'">
+                        Enregistrer
+                    </span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+</body>
+</html>

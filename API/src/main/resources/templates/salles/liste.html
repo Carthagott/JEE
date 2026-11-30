@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des salles</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="page-header">
+        <div>
+            <h1>Gestion des salles</h1>
+            <p>Consultez et gérez les salles de votre établissement.</p>
+        </div>
+
+        <a href="/" class="button button-secondary">Retour au tableau de bord</a>
+    </header>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total des salles</span>
+            <strong th:text="${#lists.size(salles)}">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Disponibles</span>
+            <strong th:text="${#lists.size(salles.?[statut == 'Disponible'])}">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Réservées</span>
+            <strong th:text="${#lists.size(salles.?[statut == 'Réservée'])}">0</strong>
+        </div>
+
+    </section>
+
+    <section class="content-card">
+
+        <div class="section-header">
+            <h2>Liste des salles</h2>
+
+            <a th:href="@{/salles/nouvelle}"
+               class="button button-primary">
+                + Ajouter une salle
+            </a>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Capacité</th>
+                    <th>Tarif / jour</th>
+                    <th>Équipements</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="salle : ${salles}">
+
+                    <td th:text="${salle.nom}">Salle Horizon</td>
+
+                    <td th:text="${salle.capacite} + ' personnes'">
+                        20 personnes
+                    </td>
+
+                    <td th:text="${salle.prix} + ' €'">
+                        120 €
+                    </td>
+
+                    <td th:text="${salle.equipements}">
+                        Vidéoprojecteur, Wi-Fi
+                    </td>
+
+                    <td>
+                            <span class="status"
+                                  th:classappend="${salle.statut == 'Disponible'} ? ' status-available' :
+                                  (${salle.statut == 'Réservée'} ? ' status-occupied' : ' status-maintenance')"
+                                  th:text="${salle.statut}">
+                                Disponible
+                            </span>
+                    </td>
+
+                    <td class="actions">
+                        <button class="action-button" type="button">
+                            Voir
+                        </button>
+
+                        <a th:href="@{/salles/{id}/modifier(id=${salle.id})}"
+                           class="action-button">
+                            Modifier
+                        </a>
+
+                        <form th:action="@{/salles/{id}/supprimer(id=${salle.id})}"
+                              method="post"
+                              onsubmit="return confirm('Voulez-vous vraiment supprimer cette salle ?');">
+
+                            <button type="submit" class="action-button button-delete">
+                                Supprimer
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

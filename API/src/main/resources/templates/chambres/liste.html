@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des chambres</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="page-header">
+        <div>
+            <h1>Gestion des chambres</h1>
+            <p>Consultez et gérez les chambres de votre établissement.</p>
+        </div>
+
+        <a href="/" class="button button-secondary">Retour au tableau de bord</a>
+    </header>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total des chambres</span>
+            <strong th:text="${#lists.size(chambres)}">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Disponibles</span>
+            <strong th:text="${#lists.size(chambres.?[statut == 'Disponible'])}">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Occupées</span>
+            <strong th:text="${#lists.size(chambres.?[statut == 'Occupée'])}">0</strong>
+        </div>
+
+    </section>
+
+    <section class="content-card">
+
+        <div class="section-header">
+            <h2>Liste des chambres</h2>
+            <a th:href="@{/chambres/nouvelle}"
+               class="button button-primary">
+                + Ajouter une chambre
+            </a>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Numéro</th>
+                    <th>Type</th>
+                    <th>Capacité</th>
+                    <th>Prix / nuit</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="chambre : ${chambres}">
+
+                    <td th:text="${chambre.numero}">101</td>
+                    <td th:text="${chambre.type}">Double</td>
+                    <td th:text="${chambre.capacite} + ' personne(s)'">
+                        2 personnes
+                    </td>
+                    <td th:text="${chambre.prix} + ' €'">95 €</td>
+
+                    <td>
+                            <span class="status"
+                                  th:classappend="${chambre.statut == 'Disponible'} ? ' status-available' :
+                                  (${chambre.statut == 'Occupée'} ? ' status-occupied' : ' status-maintenance')"
+                                  th:text="${chambre.statut}">
+                                Disponible
+                            </span>
+                    </td>
+
+                    <td class="actions">
+                        <button class="action-button" type="button">
+                            Voir
+                        </button>
+
+                        <a th:href="@{/chambres/{id}/modifier(id=${chambre.id})}"
+                           class="action-button">
+                            Modifier
+                        </a>
+
+                        <form th:action="@{/chambres/{id}/supprimer(id=${chambre.id})}"
+                              method="post"
+                              onsubmit="return confirm('Voulez-vous vraiment supprimer cette chambre ?');">
+
+                            <button type="submit" class="action-button button-delete">
+                                Supprimer
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>
